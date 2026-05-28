@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ລາຍຊື່ລູກຄ້າ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans Lao', sans-serif;
+}
+
+body{
+    background: linear-gradient(180deg,#f5f7ff,#eef2ff);
+    min-height:100vh;
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#7c3aed,#ec4899);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:36px;
+    box-shadow:0 10px 30px rgba(124,58,237,.25);
+    margin-bottom:15px;
+}
+
+.header h1{
+    font-size:28px;
+    color:#111827;
+    font-weight:700;
+}
+
+.header p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+.search{
+    margin-bottom:20px;
+}
+
+.search input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    outline:none;
+    font-size:16px;
+    background:white;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.card{
+    background:white;
+    border-radius:24px;
+    padding:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.customer-name{
+    font-size:20px;
+    font-weight:700;
+    color:#111827;
+    margin-bottom:8px;
+}
+
+.phone{
+    color:#6b7280;
+    margin-bottom:15px;
+    word-break:break-all;
+}
+
+.call-btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    text-decoration:none;
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    color:white;
+    padding:16px;
+    border-radius:18px;
+    font-size:18px;
+    font-weight:700;
+    transition:0.2s;
+}
+
+.call-btn:active{
+    transform:scale(0.97);
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#9ca3af;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">📞</div>
+    <h1>ລາຍຊື່ລູກຄ້າ</h1>
+    <p>ເລືອກລູກຄ້າແລ້ວກົດຕິດຕໍ່</p>
+</div>
+
+<div class="search">
+    <input type="text" id="searchInput" placeholder="ຄົ້ນຫາລູກຄ້າ...">
+</div>
+
+<div class="list" id="customerList"></div>
+
+<div class="footer">
+    Customer Contact System
+</div>
+
+<script>
+
+const customers = [
+["+8562092679909"],["+8562092980197"],["+8562094206362"],
+["+8562094299935"],["+8562094380788"],["+8562095311195"],
+["+8562095343967"],["+8562096277076"],["+8562097160763"],
+["+8562098948484"],["+8562099632899"],["+8562099898094"],
+["+8562099918823"],["+8562055504441"],["+8562055587304"],
+["+8562055781037"],["+8562055880046"],["+8562055882038"],
+["+8562056563054"],["+8562056624889"],["+8562057275701"],
+["+8562058145741"],["+8562076848631"],["+8562077777762"],
+["+8562092145445"],["+8562092563964"],["+8562022994343"],
+["+8562028228956"],["+8562029938869"],["+8562052323633"],
+["+8562054639936"],["+8562054742975"],["+8562054926546"],
+["+8562054947222"],["+8562055028422"],["+8562055205958"],
+["+8562055355342"],["+8562055368144"],["+8562055436559"]
+];
+
+const list = document.getElementById("customerList");
+
+function showCustomers(data){
+
+    list.innerHTML = "";
+
+    data.forEach((item,index)=>{
+
+        const phone = item[0];
+
+        list.innerHTML += `
+        <div class="card">
+            <div class="customer-name">
+                ລູກຄ້າ ${index + 1}
+            </div>
+
+            <div class="phone">
+                ${phone}
+            </div>
+
+            <a class="call-btn" href="tel:${phone}">
+                📞 ຕິດຕໍ່
+            </a>
+        </div>
+        `;
+    });
+}
+
+showCustomers(customers);
+
+document.getElementById("searchInput")
+.addEventListener("input", function(){
+
+    const value = this.value.toLowerCase();
+
+    const filtered = customers.filter((item,index)=>{
+
+        return (
+            item[0].includes(value) ||
+            (`ລູກຄ້າ ${index+1}`).includes(value)
+        );
+    });
+
+    showCustomers(filtered);
+});
+
+</script>
+
+</body>
+</html>
